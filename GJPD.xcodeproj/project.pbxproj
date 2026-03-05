@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		BC5E46862F58830600996EAB /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BC5E46852F58830600996EAB /* WidgetKit.framework */; };
+		BC5E46882F58830600996EAB /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BC5E46872F58830600996EAB /* SwiftUI.framework */; };
+		BC5E46992F58830900996EAB /* DemoWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BC5E46832F58830600996EAB /* DemoWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		BC5E44DA2F58720D00996EAB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,12 +27,36 @@
 			remoteGlobalIDString = BC5E44C22F58720B00996EAB;
 			remoteInfo = GJPD;
 		};
+		BC5E46972F58830900996EAB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BC5E44BB2F58720B00996EAB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BC5E46822F58830600996EAB;
+			remoteInfo = DemoWidgetExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BC5E469A2F58830900996EAB /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BC5E46992F58830900996EAB /* DemoWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		BC5E44C32F58720B00996EAB /* GJPD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GJPD.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC5E44D92F58720D00996EAB /* GJPDTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GJPDTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC5E44E32F58720D00996EAB /* GJPDUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GJPDUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC5E46832F58830600996EAB /* DemoWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DemoWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC5E46852F58830600996EAB /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		BC5E46872F58830600996EAB /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -36,6 +66,13 @@
 				Info.plist,
 			);
 			target = BC5E44C22F58720B00996EAB /* GJPD */;
+		};
+		BC5E469E2F58830900996EAB /* Exceptions for "DemoWidget" folder in "DemoWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = BC5E46822F58830600996EAB /* DemoWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -56,6 +93,14 @@
 		BC5E44E62F58720D00996EAB /* GJPDUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = GJPDUITests;
+			sourceTree = "<group>";
+		};
+		BC5E46892F58830600996EAB /* DemoWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BC5E469E2F58830900996EAB /* Exceptions for "DemoWidget" folder in "DemoWidgetExtension" target */,
+			);
+			path = DemoWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -82,6 +127,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BC5E46802F58830600996EAB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC5E46882F58830600996EAB /* SwiftUI.framework in Frameworks */,
+				BC5E46862F58830600996EAB /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -91,6 +145,8 @@
 				BC5E44C52F58720B00996EAB /* GJPD */,
 				BC5E44DC2F58720D00996EAB /* GJPDTests */,
 				BC5E44E62F58720D00996EAB /* GJPDUITests */,
+				BC5E46892F58830600996EAB /* DemoWidget */,
+				BC5E46842F58830600996EAB /* Frameworks */,
 				BC5E44C42F58720B00996EAB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -101,8 +157,18 @@
 				BC5E44C32F58720B00996EAB /* GJPD.app */,
 				BC5E44D92F58720D00996EAB /* GJPDTests.xctest */,
 				BC5E44E32F58720D00996EAB /* GJPDUITests.xctest */,
+				BC5E46832F58830600996EAB /* DemoWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		BC5E46842F58830600996EAB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				BC5E46852F58830600996EAB /* WidgetKit.framework */,
+				BC5E46872F58830600996EAB /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -115,10 +181,12 @@
 				BC5E44BF2F58720B00996EAB /* Sources */,
 				BC5E44C02F58720B00996EAB /* Frameworks */,
 				BC5E44C12F58720B00996EAB /* Resources */,
+				BC5E469A2F58830900996EAB /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				BC5E46982F58830900996EAB /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				BC5E44C52F58720B00996EAB /* GJPD */,
@@ -176,6 +244,28 @@
 			productReference = BC5E44E32F58720D00996EAB /* GJPDUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		BC5E46822F58830600996EAB /* DemoWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BC5E469D2F58830900996EAB /* Build configuration list for PBXNativeTarget "DemoWidgetExtension" */;
+			buildPhases = (
+				BC5E467F2F58830600996EAB /* Sources */,
+				BC5E46802F58830600996EAB /* Frameworks */,
+				BC5E46812F58830600996EAB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				BC5E46892F58830600996EAB /* DemoWidget */,
+			);
+			name = DemoWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = DemoWidgetExtension;
+			productReference = BC5E46832F58830600996EAB /* DemoWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -197,6 +287,9 @@
 						CreatedOnToolsVersion = 26.3;
 						TestTargetID = BC5E44C22F58720B00996EAB;
 					};
+					BC5E46822F58830600996EAB = {
+						CreatedOnToolsVersion = 26.3;
+					};
 				};
 			};
 			buildConfigurationList = BC5E44BE2F58720B00996EAB /* Build configuration list for PBXProject "GJPD" */;
@@ -216,6 +309,7 @@
 				BC5E44C22F58720B00996EAB /* GJPD */,
 				BC5E44D82F58720D00996EAB /* GJPDTests */,
 				BC5E44E22F58720D00996EAB /* GJPDUITests */,
+				BC5E46822F58830600996EAB /* DemoWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -236,6 +330,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		BC5E44E12F58720D00996EAB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC5E46812F58830600996EAB /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -266,6 +367,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BC5E467F2F58830600996EAB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -278,6 +386,11 @@
 			isa = PBXTargetDependency;
 			target = BC5E44C22F58720B00996EAB /* GJPD */;
 			targetProxy = BC5E44E42F58720D00996EAB /* PBXContainerItemProxy */;
+		};
+		BC5E46982F58830900996EAB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BC5E46822F58830600996EAB /* DemoWidgetExtension */;
+			targetProxy = BC5E46972F58830900996EAB /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -553,6 +666,68 @@
 			};
 			name = Release;
 		};
+		BC5E469B2F58830900996EAB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4UT27U27G5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DemoWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DemoWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ganjianping.demo.DemoWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BC5E469C2F58830900996EAB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4UT27U27G5;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DemoWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DemoWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ganjianping.demo.DemoWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -588,6 +763,15 @@
 			buildConfigurations = (
 				BC5E44F52F58720D00996EAB /* Debug */,
 				BC5E44F62F58720D00996EAB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BC5E469D2F58830900996EAB /* Build configuration list for PBXNativeTarget "DemoWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC5E469B2F58830900996EAB /* Debug */,
+				BC5E469C2F58830900996EAB /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -19,6 +19,57 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.rootViewController = SplashViewController()
         self.window = window
         window.makeKeyAndVisible()
+
+        // Handle URL if app was launched via deep link (cold start)
+        if let url = connectionOptions.urlContexts.first?.url {
+            handleDeepLink(url)
+        }
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        // Handle URL when app is already running (warm start)
+        guard let url = URLContexts.first?.url else { return }
+        handleDeepLink(url)
+    }
+
+    // MARK: - Deep Linking
+
+    private func handleDeepLink(_ url: URL) {
+        guard url.scheme == "gjpd" else { return }
+
+        // Wait briefly for the navigation stack to be ready after splash
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            self?.navigateToDeepLink(url)
+        }
+    }
+
+    private func navigateToDeepLink(_ url: URL) {
+        guard url.host == "deviceinfo" else { return }
+
+        // Find the top navigation controller
+        guard let nav = findNavigationController() else { return }
+
+        // Push DeviceInfoViewController if not already showing
+        if !(nav.topViewController is DeviceInfoViewController) {
+            let deviceInfoVC = DeviceInfoViewController()
+            nav.pushViewController(deviceInfoVC, animated: true)
+        }
+    }
+
+    private func findNavigationController() -> UINavigationController? {
+        guard let root = window?.rootViewController else { return nil }
+        if let nav = root as? UINavigationController {
+            return nav
+        }
+        // Check presented controllers
+        var current = root
+        while let presented = current.presentedViewController {
+            if let nav = presented as? UINavigationController {
+                return nav
+            }
+            current = presented
+        }
+        return nil
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
